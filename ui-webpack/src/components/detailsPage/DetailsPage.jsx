@@ -66,8 +66,8 @@ const DetailsPage = () => {
         Ингредиенты:
       </Typography>
       <List>
-        {recipeIngredients.split(",").map((ingredients) => (
-          <ListItemButton>
+        {recipeIngredients.split(",").map((ingredients, index) => (
+          <ListItemButton key={index}>
             <ListItemIcon>
               <DoubleArrowIcon />
             </ListItemIcon>

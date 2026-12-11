@@ -5,13 +5,22 @@ import PostCard from "./PostCard";
 import axios from "axios";
 
 const Posts = () => {
+  const isDevelopment = import.meta.env.MODE === "development";
+  const baseUrl = isDevelopment
+    ? import.meta.env.VITE_API_BASE_URL_LOCAL
+    : import.meta.env.VITE_API_BASE_URL_PROD;
   const [recipe, setRecipe] = useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
+      const isDevelopment = import.meta.env.MODE === "development";
+      const baseUrl = isDevelopment
+        ? import.meta.env.VITE_API_BASE_URL_LOCAL
+        : import.meta.env.VITE_API_BASE_URL_PROD;
       try {
         await axios
-          .get(`${import.meta.env.VITE_API_URL}/api/recipes/`)
+          // .get(`${import.meta.env.VITE_API_URL}/api/recipes/`)
+          .get(`${baseUrl}/api/recipes/`)
           .then((res) => {
             setRecipe(res.data);
           });
@@ -26,9 +35,14 @@ const Posts = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      const isDevelopment = import.meta.env.MODE === "development";
+      const baseUrl = isDevelopment
+        ? import.meta.env.VITE_API_BASE_URL_LOCAL
+        : import.meta.env.VITE_API_BASE_URL_PROD;
       try {
         await axios
-          .get(`${import.meta.env.VITE_API_URL}/api/PopularPostsApiView/`)
+          // .get(`${import.meta.env.VITE_API_URL}/api/PopularPostsApiView/`)
+          .get(`${baseUrl}/api/PopularPostsApiView/`)
           .then((res) => {
             setPopular(res.data);
           });
@@ -57,7 +71,7 @@ const Posts = () => {
           direction={"column"}
         >
           {recipe.map((post) => (
-            <Grid item xs>
+            <Grid key={post.id} item xs>
               <PostCard
                 title={post.title}
                 excerpt={post.excerpt}
@@ -83,12 +97,13 @@ const Posts = () => {
           columnSpacing={{ xs: 0, sm: 1, md: 1 }}
           direction={"row"}
         >
-          {popular.map((popular) => (
-            <Grid item md={6} xs={6}>
+          {popular.map((popular, index) => (
+            <Grid key={index} item md={6} xs={6}>
               <PostCard
                 title={popular.title}
                 excerpt={popular.excerpt}
-                image={`${import.meta.env.VITE_API_URL}${popular.image}`}
+                // image={`${import.meta.env.VITE_API_URL}${popular.image}`}
+                image={`${baseUrl}${popular.image}`}
                 recipeHref={`/details/${popular.slug}`}
                 myDirection={"block"}
               />

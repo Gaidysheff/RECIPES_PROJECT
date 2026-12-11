@@ -5,6 +5,10 @@ import axios from "axios";
 
 const Category = () => {
   const [cat, setCategory] = useState([]);
+  const isDevelopment = import.meta.env.MODE === "development";
+  const baseUrl = isDevelopment
+    ? import.meta.env.VITE_API_BASE_URL_LOCAL_FRONT
+    : import.meta.env.VITE_API_BASE_URL_PROD;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -65,7 +69,13 @@ const Category = () => {
       sx={{ maxWidth: "100%", overflow: "auto" }}
     >
       {cat.map((category) => (
-        <Link href={`category/${category.id}`} sx={{ textDecoration: "none" }}>
+        <Link
+          key={category.id}
+          // href={`category/${category.id}`}
+          // href={`${import.meta.env.VITE_API_URL}/category/${category.id}`}
+          href={`${baseUrl}/category/${category.id}`}
+          sx={{ textDecoration: "none" }}
+        >
           <CardBox>
             <StyledCard
               sx={{ backgroundImage: `url(${category.image})` }}

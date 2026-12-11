@@ -21,7 +21,7 @@ const Footer = () => {
         <Stack direction={"row"}>
           <MenuBox flex={2} sx={{ display: { xs: "none", md: "flex" } }}>
             {MenuItems.map((item) => (
-              <Typography variant="body1">
+              <Typography key={item.Name} variant="body1">
                 <Link
                   style={{ textDecoration: "none", color: "white" }}
                   href={`/${item.Link}`}
@@ -46,4 +46,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

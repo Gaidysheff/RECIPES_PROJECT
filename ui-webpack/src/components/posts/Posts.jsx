@@ -60,7 +60,7 @@ const Posts = () => {
           direction={"column"}
         >
           {recipe.map((post) => (
-            <Grid item xs>
+            <Grid key={post.slug} item xs>
               <PostCard
                 title={post.title}
                 excerpt={post.excerpt}
@@ -86,8 +86,8 @@ const Posts = () => {
           columnSpacing={{ xs: 0, sm: 1, md: 1 }}
           direction={"row"}
         >
-          {popular.map((popular) => (
-            <Grid item md={6} xs={6}>
+          {popular.map((popular, index) => (
+            <Grid key={index} item md={6} xs={6}>
               <PostCard
                 title={popular.title}
                 excerpt={popular.excerpt}

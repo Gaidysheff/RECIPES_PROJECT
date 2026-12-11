@@ -71,9 +71,9 @@ const RecipeSearch = () => {
           />
           {recipeSearch
             .filter((search) => search.title.toLowerCase().includes(lookup))
-            .map((search) =>
+            .map((search, index) =>
               lookup.length > 0 ? (
-                <Grid item xs>
+                <Grid key={index} item xs>
                   <PostsCard
                     title={search.title}
                     excerpt={search.excerpt}
@@ -84,7 +84,7 @@ const RecipeSearch = () => {
                 </Grid>
               ) : (
                 ""
-              )
+              ),
             )}
         </Box>
       </Modal>

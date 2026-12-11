@@ -82,7 +82,7 @@ const ShowSetNew = () => {
     <>
       <Grid container direction={"row"} columnSpacing={1} rowSpacing={1}>
         {SetItems.map((item) => (
-          <Grid item md={3} xs={6}>
+          <Grid key={item.id} item md={3} xs={6}>
             <Link
               style={{ textDecoration: "none" }}
               href={`category/${item.id}`}

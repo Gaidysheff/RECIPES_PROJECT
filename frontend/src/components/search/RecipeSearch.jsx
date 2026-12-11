@@ -33,9 +33,14 @@ const RecipeSearch = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      const isDevelopment = import.meta.env.MODE === "development";
+      const baseUrl = isDevelopment
+        ? import.meta.env.VITE_API_BASE_URL_LOCAL
+        : import.meta.env.VITE_API_BASE_URL_PROD;
       try {
         await axios
-          .get(`${import.meta.env.VITE_API_URL}/api/recipes/`)
+          // .get(`${import.meta.env.VITE_API_URL}/api/recipes/`)
+          .get(`${baseUrl}/api/recipes/`)
           .then((res) => {
             setRecipeSearch(res.data);
           });
@@ -71,9 +76,9 @@ const RecipeSearch = () => {
           />
           {recipeSearch
             .filter((search) => search.title.toLowerCase().includes(lookup))
-            .map((search) =>
+            .map((search, index) =>
               lookup.length > 0 ? (
-                <Grid item xs>
+                <Grid key={index} item xs>
                   <PostsCard
                     title={search.title}
                     excerpt={search.excerpt}
@@ -84,7 +89,7 @@ const RecipeSearch = () => {
                 </Grid>
               ) : (
                 ""
-              )
+              ),
             )}
         </Box>
       </Modal>

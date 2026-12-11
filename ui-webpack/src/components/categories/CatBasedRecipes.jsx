@@ -13,7 +13,7 @@ const CatBasedRecipes = () => {
     const fetchData = async () => {
       try {
         const res = await axios.get(
-          `${process.env.REACT_APP_API_URL}/api/categoryBasedRecipes/${id}`
+          `${process.env.REACT_APP_API_URL}/api/categoryBasedRecipes/${id}`,
         );
         setRecipe(res.data);
       } catch (error) {
@@ -31,7 +31,7 @@ const CatBasedRecipes = () => {
         direction={"column"}
       >
         {recipe.map((post) => (
-          <Grid item xs>
+          <Grid key={post.id} item xs>
             <PostCard
               title={post.title}
               excerpt={post.excerpt}

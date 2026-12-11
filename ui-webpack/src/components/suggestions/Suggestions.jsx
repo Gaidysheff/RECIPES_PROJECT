@@ -96,7 +96,7 @@ const Suggestions = () => {
       <CardBox>
         <Grid container direction={"row"} columnSpacing={2} rowSpacing={1}>
           {SetItems.map((item) => (
-            <Grid item mb={3}>
+            <Grid key={item.id} item mb={3}>
               <Link
                 style={{ textDecoration: "none" }}
                 href={`category/${item.id}`}

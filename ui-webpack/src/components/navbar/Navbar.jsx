@@ -56,7 +56,7 @@ const Navbar = () => {
           </Box>
           <MenuBox flex={1} sx={{ display: { xs: "none", md: "flex" } }}>
             {MenuItems.map((item) => (
-              <Typography variant="body1">
+              <Typography key={item.Name} variant="body1">
                 <Link
                   style={{ textDecoration: "none", color: "tomato" }}
                   href={`/${item.Link}`}
@@ -82,7 +82,7 @@ const Navbar = () => {
           <List>
             <ListItem>
               {MenuItems.map((item) => (
-                <ListItemButton>{item.Name}</ListItemButton>
+                <ListItemButton key={item.Name}>{item.Name}</ListItemButton>
               ))}
             </ListItem>
           </List>

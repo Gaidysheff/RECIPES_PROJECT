@@ -65,7 +65,11 @@ const Category = () => {
       sx={{ maxWidth: "100%", overflow: "auto" }}
     >
       {cat.map((category) => (
-        <Link href={`category/${category.id}`} sx={{ textDecoration: "none" }}>
+        <Link
+          key={category.id}
+          href={`category/${category.id}`}
+          sx={{ textDecoration: "none" }}
+        >
           <CardBox>
             <StyledCard
               sx={{ backgroundImage: `url(${category.image})` }}

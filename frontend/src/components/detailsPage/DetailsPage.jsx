@@ -23,9 +23,14 @@ const DetailsPage = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      const isDevelopment = import.meta.env.MODE === "development";
+      const baseUrl = isDevelopment
+        ? import.meta.env.VITE_API_BASE_URL_LOCAL
+        : import.meta.env.VITE_API_BASE_URL_PROD;
       try {
         await axios
-          .get(`${import.meta.env.VITE_API_URL}/api/recipes/${slug}`)
+          // .get(`${import.meta.env.VITE_API_URL}/api/recipes/${slug}`)
+          .get(`${baseUrl}/api/recipes/${slug}`)
           .then((res) => {
             setRecipeDetails(res.data);
             setRecipeIngredients(res.data.ingredients);
@@ -64,8 +69,8 @@ const DetailsPage = () => {
         Ингредиенты:
       </Typography>
       <List>
-        {recipeIngredients.split(",").map((ingredients) => (
-          <ListItemButton>
+        {recipeIngredients.split(",").map((ingredients, index) => (
+          <ListItemButton key={index}>
             <ListItemIcon>
               <DoubleArrowIcon />
             </ListItemIcon>
